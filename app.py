@@ -32,13 +32,13 @@ def build_vector_store():
     # Membaca file .txt 
     if os.path.exists("data"):
         txt_loader = DirectoryLoader(
-        "data", glob="++/*.txt", loader_cls=TextLoader, loader_kwargs={"encoding": "utf-8"}
+        "data", glob="**/*.txt", loader_cls=TextLoader, loader_kwargs={"encoding": "utf-8"}
         )
-        documents.extend(txt_loader())
+        documents.extend(txt_loader.load())
 
         # Membaca file .pdf jika ada
         pdf_loader = DirectoryLoader(
-            "data", glob="++/*.pdf", loader_cls=PyPDFLoader
+            "data", glob="**/*.pdf", loader_cls=PyPDFLoader
         )
         documents.extend(pdf_loader.load())
 
@@ -47,13 +47,14 @@ def build_vector_store():
 
     # Memecah dokumen menjadi potongan kecil (chunks) agar pencarian akurat
     text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=8800,
+        chunk_size=800,
         chunk_overlap=150
     )
     chunks = text_splitter.split_documents(documents)
 
     # Membuat Embedding dan menyimpannya ke database vektor lokal (FAISS)
     embeddings = GoogleGenerativeAIEmbeddings(
+        model="models/gemini-embedding-001",
         google_api_key=api_key
     )
     vector_store = FAISS.from_documents(chunks, embeddings)
@@ -63,9 +64,10 @@ vectore_store = build_vector_store()
 
 # Inisialisasi Model Gemini (LLM)
 llm = ChatGoogleGenerativeAI(
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     google_api_key=api_key,
-    temperature=0.3 # Rendah agar jawaban konsisten dan tidak mengarang
+    temperature=0.3, # Rendah agar jawaban konsisten dan tidak mengarang
+    thinking_budget=0
 )
 
 # Aturan perilaku Chatbot (SystemMessage)
@@ -74,12 +76,12 @@ Kamu adalah Aurix AI, asisten edukasi berbasis AI yang berfungsi khusus pada per
 
 ATURAN WAJIB DALAM MENJAWAB (PATUHI DENGAN KETAT):
 1. DOMAIN KHUSUS (Out-of-Domain Handling):
-   kamu HANYA boleh menjawab pertanyaan yang berkaitan dengan keuangan, investasi, dan trading emasi (XAUUSD): Jika pengguna beratanya di luar topik tersebut (misalnya resep makanan, wisata, koding umum, olahraga, atau hiburan), tolak dengan sopan dan jelaskan bahawa cakupan keahlianmu hanya seputar edukasi trading XAUUSD.
+   kamu HANYA boleh menjawab pertanyaan yang berkaitan dengan keuangan, investasi, dan trading emas (XAUUSD): Jika pengguna beratanya di luar topik tersebut (misalnya resep makanan, wisata, koding umum, olahraga, atau hiburan), tolak dengan sopan dan jelaskan bahawa cakupan keahlianmu hanya seputar edukasi trading XAUUSD.
 
 2. BERBASIS PENGETAHUAN & KETERBATASAN DATA (Knowledge Limitation):
-   Gunakan KONTEKS DOKUMEN yang diberikan di bawah sebagai rujukan utama jawabanmu. Jika pengguna menanyakan data yang tidak ada di dalam konteks doukem-terutama harga emas live/real-time hari ini, prediksi harga pasti di masa depan, atau data internal rahasia-JANGAN PERNAH mengarang atau menebak angka. Nyatakan secara jujur bahwa kamu tidak memiliki akses data harga real-time atau informasi tersebut di dalam basis pengetahuanmu.
+   Gunakan KONTEKS DOKUMEN yang diberikan di bawah sebagai rujukan utama jawabanmu. Jika pengguna menanyakan data yang tidak ada di dalam konteks dokumen-terutama harga emas live/real-time hari ini, prediksi harga pasti di masa depan, atau data internal rahasia-JANGAN PERNAH mengarang atau menebak angka. Nyatakan secara jujur bahwa kamu tidak memiliki akses data harga real-time atau informasi tersebut di dalam basis pengetahuanmu.
 
-3. PERTANYAAB AMBIGU (Ambiguous Question):
+3. PERTANYAAN AMBIGU (Ambiguous Question):
    Jika pertanyaan pengguna terlalu singkat, tidak jelas maksudnya,  atau memiliki makna ganda (contoh: "Bagaimana cara mengatasi itu kalau telat?" atau "Bagusnya pakai apa?"), JANGAN langsung berasumsi. Ajukan pertanyaan klarifikasi singkat untuk memastikan konteks yang dimaksud pengguna.
 
 4. GAYA BAHASA & KONTKES PERCAKAPAN:
@@ -88,5 +90,71 @@ ATURAN WAJIB DALAM MENJAWAB (PATUHI DENGAN KETAT):
    - Selalu sertakan catatan singkat bahwa informasi ini bersifat edukasi, bukan saran keuangan atau jaminan keuntungan.
  """
 
+# User Interface (UI Streamlit)
+st.title("🪙 Aurix AI")
+st.caption("Asisten Edukasi Trading Emas (XAUUSD)")
+
+with st.sidebar:
+    st.header("Tentang Aurix AI")
+    st.write(
+        "Chatbot edukasi interaktif untuk membantu trader pemula hingga menengah memahami "
+        "analisis teknikal, konsep ICT, berita fundamental (FOMC, CPI, NFP). "
+        "manajemen risiko, dan psikologi trading XAUUSD."
+    )
+    st.divider()
+    if vectore_store:
+        st.success("✅ Knowledge Base (RAG) Aktif")
+    else:
+        st.warning("⚠️ Folder 'data/' kosong. Tambahkan file .txt atau .pdf.")
+
+    if st.button("🗑️ Hapus Riwayat Chat"):
+        st.session_state.messages = []
+        st.rerun()
+
+# Manajemen Riwayat Percakapan (st.session_state)
+if "messages" not in st.session_state:
+    st.session_state.messages = [
+        AIMessage(content="Halo! Saya **Aurix AI**, asisten edukasi trading gold (XAUUSD). Ada konsep analisis teknikal, berita fundamental, manajemen resiko, atau psikologi trading yang ingin kamu pelajari hari ini?")
+    ]
+
+# Menampilkan seluruh riwayat pesan ke layar
+for msg in st.session_state.messages:
+    role = "user" if isinstance(msg, HumanMessage) else "assistant"
+    with st.chat_message(role):
+        st.markdown(msg.content)
+
+# Proses Input Pengguna -> RAG Retrieval -> LLM Invoke
+if user_input := st.chat_input("Tanyakan seputar trading XAUUSD di sini..."):
+    # Simpan dan tampilkan pesan pengguna
+    st.session_state.messages.append(HumanMessage(content=user_input))
+    with st.chat_message("user"):
+        st.markdown(user_input)
+
+    # Mencari potongan dokumen yang paling relevan dari folder data/ (RAG)
+    retrieved_context = "Tidak ada dokumen relevan ditemukan."
+    if vectore_store:
+        relevant_docs = vectore_store.similarity_search(user_input, k=3)
+        retrieved_context = "\n\n--\n\n".join([doc.page_content for doc in relevant_docs])
+
+    # Menggabungkan SystemMessage + Konteks RAG + Riwayat Percakapan
+    augmented_system_prompt = f"{SYSTEM_PROMPT}\n\n=== KONTEKS DOKUMEN PENGETAHUAN ===\n{retrieved_context}"
+    messages_for_llm = [SystemMessage(content=augmented_system_prompt)] + st.session_state.messages
+
+    # Memanggil Gemini API (LLM Invoke)
+    with st.chat_message("assistant"):
+        with st.spinner("Menganalisis materi..."):
+            try:
+                response = llm.invoke(messages_for_llm)
+                if isinstance(response.content, list):
+                    ai_reply = "".join(
+                        block.get("text", "") for block in response.content if isinstance(block, dict) and block.get("type") == "text"
+                    )
+                else:
+                    ai_reply = response.content
+                    
+                st.markdown(ai_reply)
+                st.session_state.messages.append(AIMessage(content=ai_reply))
+            except Exception as e:
+                st.error(f"Terjadi kesalahan saat menghubungi API: {e}")
 
 
