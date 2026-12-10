@@ -1,0 +1,29 @@
+JUDUL: ANALISIS TEKNIKAL DAN KONSEP SMART MONEY / ICT PADA XAUUSD
+SUMBER REFERENSI: TradingView, Investopedia, dan Dokumentasi Edukasi ICT
+
+1. PENGERTIAN ANALISIS TEKNIKAL
+Analisis teknikal adalah metode mengevaluasi pergerakan harga dan memprediksi arah pasar di masa depan dengan mempelajari data historis grafik harga (chart), pola candlestick, struktur pasar, serta volume transaksi. Prinsip utama analisis teknikal adalah bahwa semua informasi pasar sudah tercermin dalam harga (price discounts everything) dan harga bergerak mengikuti tren tertentu.
+
+2. MEMBACA POLA CANDLESTICK DASAR
+Setiap batang candlestick menggambarkan empat informasi harga dalam periode waktu (timeframe) tertentu: harga pembukaan (Open), harga tertinggi (High), harga terendah (Low), dan harga penutupan (Close).
+- Bullish Candlestick: Harga penutupan lebih tinggi daripada harga pembukaan (menunjukkan tekanan beli).
+- Bearish Candlestick: Harga penutupan lebih rendah daripada harga pembukaan (menunjukkan tekanan jual).
+- Pola Reversal Penting: Pola seperti Pin Bar / Hammer (ekor panjang yang menunjukkan penolakan harga di area kunci) dan Bullish/Bearish Engulfing (candlestick besar yang menelan tubuh candlestick sebelumnya) sering digunakan sebagai konfirmasi perubahan arah harga.
+
+3. CARA MENENTUKAN SUPPORT DAN RESISTANCE
+Support dan Resistance adalah area atau zona harga psikologis tempat terjadinya keseimbangan antara permintaan (demand) dan penawaran (supply).
+- Support (Batas Bawah): Zona harga di mana tekanan beli cukup kuat untuk menahan penurunan harga lebih lanjut dan memantulkan harga naik kembali. Cara menentukannya adalah dengan menghubungkan minimal dua titik terendah (swing low) historis yang sejajar pada grafik.
+- Resistance (Batas Atas): Zona harga di mana tekanan jual cukup kuat untuk menahan kenaikan harga lebih lanjut dan mendorong harga turun kembali. Cara menentukannya adalah dengan menghubungkan minimal dua titik tertinggi (swing high) historis yang sejajar.
+- Role Reversal: Jika harga berhasil menembus (breakout) area Resistance dengan kuat, maka area tersebut sering berubah fungsi menjadi Support baru (dan sebaliknya).
+
+4. STRUKTUR PASAR (MARKET STRUCTURE)
+- Uptrend (Tren Naik): Ditandai dengan rangkaian puncak yang semakin tinggi (Higher High / HH) dan lembah yang semakin tinggi (Higher Low / HL).
+- Downtrend (Tren Turun): Ditandai dengan rangkaian puncak yang semakin rendah (Lower High / LH) dan lembah yang semakin rendah (Lower Low / LL).
+- Sideways / Ranging: Harga bergerak datar di antara batas Support dan Resistance tanpa membentuk tren yang jelas.
+
+5. KONSEP INNER CIRCLE TRADER (ICT) DAN SUPPLY-DEMAND
+Pendekatan ICT berfokus pada pembacaan jejak likuiditas institusi besar (Smart Money) di balik pergerakan harga XAUUSD:
+- Liquidity Sweep (Penyapu Likuiditas): Kondisi ketika harga bergerak menembus sedikit di atas swing high atau di bawah swing low sebelumnya untuk memicu pesanan Stop Loss trader ritel, sebelum akhirnya berbalik arah dengan cepat.
+- Market Structure Shift (MSS): Perubahan valid pada struktur tren jangka pendek setelah terjadi Liquidity Sweep, ditandai dengan tertembusnya swing low terakhir pada tren naik atau swing high terakhir pada tren turun.
+- Fair Value Gap (FVG): Ketidakseimbangan harga (imbalance) yang terbentuk oleh rangkaian tiga candlestick berturut-turut, di mana sumbu candlestick pertama dan ketiga tidak saling bertemu karena dorongan impulsif candlestick kedua. Area FVG sering menjadi magnet tempat harga kembali (retracement) sebelum melanjutkan tren.
+- Order Block (OB): Candlestick berlawanan terakhir sebelum terjadinya pergerakan impulsif yang kuat dan merusak struktur pasar. Order Block merepresentasikan area akumulasi atau distribusi pesanan institusi besar yang sering dijadikan area masuk (entry) berisiko terukur.

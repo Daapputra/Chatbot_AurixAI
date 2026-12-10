@@ -1,0 +1,21 @@
+JUDUL: PENGETAHUAN DASAR PERDAGANGAN EMAS (XAUUSD)
+SUMBER REFERENSI: World Gold Council, Investopedia, dan Babypips
+
+1. PENGERTIAN XAUUSD
+XAUUSD adalah simbol pasangan perdagangan (trading pair) yang merepresentasikan harga 1 troy ounce emas murni (kode mata uang internasional XAU) terhadap Dolar Amerika Serikat (USD). Satu troy ounce setara dengan sekitar 31,1035 gram emas. Dalam pasar finansial global, XAUUSD termasuk dalam kategori instrumen komoditas logam mulia (spot gold) yang diperdagangkan secara over-the-counter (OTC) selama 24 jam sehari, 5 hari dalam seminggu (Senin hingga Jumat).
+
+2. MEKANISME PERDAGANGAN XAUUSD
+- Kontrak dan Lot: Dalam perdagangan ritel modern (seperti di platform MetaTrader), 1 lot standar XAUUSD umumnya mewakili 100 troy ounce emas. Selain lot standar, trader pemula dapat menggunakan mini lot (0,10 lot = 10 troy ounce) atau micro lot (0,01 lot = 1 troy ounce) untuk menyesuaikan ukuran modal dan manajemen risiko.
+- Pergerakan Harga (Pip dan Poin): Pada kuotasi XAUUSD dua angka di belakang koma (misalnya dari 2650.00 ke 2651.00), kenaikan sebesar 1,00 dolar per troy ounce sering dihitung sebagai 100 poin atau 10 pip standar (tergantung spesifikasi broker). Jika seorang trader membuka posisi 0,01 lot dan harga bergerak sesuai arah sebesar 1,00 dolar (100 poin), maka keuntungan kotornya adalah $1.
+- Spread dan Likuiditas: Spread adalah selisih antara harga jual (Bid) dan harga beli (Ask). XAUUSD memiliki likuiditas yang sangat tinggi sehingga spread-nya cenderung rendah pada jam sibuk pasar, namun dapat melebar saat pembukaan pasar harian atau menjelang rilis berita ekonomi besar.
+
+3. HUBUNGAN XAUUSD DENGAN DOLAR AS (DXY)
+Secara historis, harga emas (XAUUSD) memiliki korelasi negatif (berbanding terbalik) dengan indeks kekuatan Dolar AS (US Dollar Index / DXY).
+- Ketika Dolar AS menguat, harga emas dalam denominasi USD menjadi lebih mahal bagi pemegang mata uang asing, sehingga permintaan cenderung turun dan menekan harga XAUUSD melemah.
+- Sebaliknya, ketika Dolar AS melemah, harga emas cenderung menguat.
+- Selain itu, emas juga berfungsi sebagai aset safe haven (aset lindung nilai). Pada saat terjadi ketidakpastian geopolitik, krisis perbankan, atau ketakutan resesi global, investor cenderung memindahkan modalnya ke emas sehingga harga XAUUSD dapat naik meskipun Dolar AS juga sedang menguat.
+
+4. SESI PERDAGANGAN UTAMA XAUUSD
+Meskipun pasar buka 24 jam selama hari kerja, volatilitas dan volume transaksi XAUUSD paling tinggi terjadi pada dua sesi utama:
+- Sesi London (sekitar pukul 14.00 - 23.00 WIB): Merupakan salah satu pusat perdagangan fisik dan kontrak emas terbesar dunia (LBMA). Pergerakan tren harian sering mulai terbentuk pada sesi ini.
+- Sesi New York (sekitar pukul 19.00 - 04.00 WIB): Sesi dengan volatilitas tertinggi karena bertepatan dengan jam rilis data ekonomi Amerika Serikat dan pembukaan bursa saham AS. Overlap (tumpang tindih) antara sesi London dan New York pada pukul 19.00 - 23.00 WIB merupakan waktu dengan likuiditas paling aktif.
