@@ -142,17 +142,17 @@ if user_input := st.chat_input("Tanyakan seputar trading XAUUSD di sini..."):
 
     # Memanggil Gemini API (LLM Invoke)
     with st.chat_message("assistant"):
-        with st.spinner("Menganalisis materi..."):
+        with st.spinner("Menganalisis..."):
             try:
-                response = llm.invoke(messages_for_llm)
-                if isinstance(response.content, list):
-                    ai_reply = "".join(
-                        block.get("text", "") for block in response.content if isinstance(block, dict) and block.get("type") == "text"
-                    )
-                else:
-                    ai_reply = response.content
-                    
-                st.markdown(ai_reply)
+                def stream_generator():
+                    for chunk in llm.stream(messages_for_llm):
+                        if isinstance(chunk.content, list):
+                            for block in chunk.content:
+                                if isinstance(block, dict) and block.get("type") == "text":
+                                    yield block.get("text", "")
+                                elif chunk.content:
+                                    yield chunk.content_blocks
+                ai_reply = st.write_stream(stream_generator())
                 st.session_state.messages.append(AIMessage(content=ai_reply))
             except Exception as e:
                 st.error(f"Terjadi kesalahan saat menghubungi API: {e}")
