@@ -2,7 +2,7 @@
 
 **Aplikasi Web Chatbot Edukasi Trading Emas (XAUUSD) Berbasis Retrieval-Augmented Generation (RAG)**
 
-Aurix AI adalah aplikasi web chatbot edukatif yang dirancang khusus untuk membantu trader pemula hingga menengah memahami perdagangan emas (`XAUUSD`). Aplikasi ini berjalan di browser menggunakan antarmuka web **Streamlit**, dipadukan dengan orkestrasi **LangChain**, penyimpanan vektor **FAISS**, dan model bahasa **Google Gemini (`gemini-2.5-flash`)** agar setiap jawaban berlandaskan dokumen referensi di basis pengetahuan lokal.
+Aurix AI adalah aplikasi web chatbot edukatif yang dirancang khusus untuk membantu trader pemula hingga menengah memahami perdagangan emas (`XAUUSD`). Aplikasi ini berjalan di browser menggunakan antarmuka web **Streamlit**, dipadukan dengan orkestrasi **LangChain**, penyimpanan vektor **FAISS**, dan model bahasa **Google Gemini (`gemini-3.5-flash`)** agar setiap jawaban berlandaskan dokumen referensi di basis pengetahuan lokal.
 
 ---
 
