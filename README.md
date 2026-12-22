@@ -80,6 +80,8 @@ Untuk memenuhi kebutuhan basis pengetahuan yang kredibel dan komprehensif, sumbe
 
 ```text
 Chatbot_AurixAI/
+|-- .streamlit/
+|   `-- config.toml
 |-- data/
 |   |-- 01_dasar_xauusd.txt
 |   |-- 02_analisis_teknikal_ict.txt
@@ -90,6 +92,9 @@ Chatbot_AurixAI/
 |   |-- 07_trading_plan_jurnal_dan_evaluasi_kinerja.txt
 |   |-- 08_dataset_indikator_makro_xauusd.csv
 |   `-- 09_dataset_simulasi_position_sizing_xauusd.csv
+|-- logo/
+|   |-- logo AI di jawaban.png
+|   `-- logo AI utama.png
 |-- .gitignore
 |-- app.py
 |-- README.md
