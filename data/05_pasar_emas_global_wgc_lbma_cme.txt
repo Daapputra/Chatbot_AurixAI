@@ -1,0 +1,36 @@
+JUDUL: STRUKTUR PASAR EMAS GLOBAL, STANDAR LBMA & CME, SERTA IMBAL HASIL OBLIGASI AS
+KATEGORI SUMBER: Website Resmi Institusi Pasar & Bank Sentral
+SUMBER REFERENSI RESMI:
+- World Gold Council (https://www.gold.org)
+- London Bullion Market Association / LBMA (https://www.lbma.org.uk)
+- CME Group COMEX Gold Specifications (https://www.cmegroup.com)
+- U.S. Department of the Treasury & Federal Reserve (https://www.federalreserve.gov)
+
+1. STRUKTUR PASAR EMAS GLOBAL: SPOT OTC (LBMA) VS FUTURES (COMEX CME)
+Perdagangan emas dunia berpusat pada dua pasar utama yang saling terhubung dan menjadi acuan harga XAUUSD di seluruh platform ritel:
+- Pasar Spot Over-The-Counter (London / LBMA): Pusat likuiditas perdagangan emas fisik grosir terbesar di dunia yang diawasi oleh London Bullion Market Association (LBMA). Harga XAUUSD yang tampil pada broker ritel umumnya merujuk pada pasar spot OTC ini. LBMA juga menyelenggarakan lelang acuan harga emas dua kali sehari (LBMA Gold Price Auction) pada pukul 10.30 dan 15.00 waktu London.
+- Pasar Berjangka / Gold Futures (New York / COMEX - CME Group): Bursa derivatif teregulasi tempat kontrak berjangka emas diperdagangkan dengan kode tiket GC (1 kontrak standar = 100 troy ounce emas, perubahan harga minimum/tick size $0,10 per troy ounce atau bernilai $10 per kontrak) serta kontrak Micro Gold berkode MGC (1 kontrak = 10 troy ounce emas). Volume transaksi di COMEX sangat memengaruhi volatilitas harga XAUUSD terutama pada sesi New York.
+
+2. KOMPONEN PERMINTAAN DAN PENAWARAN EMAS DUNIA (DATA WORLD GOLD COUNCIL)
+Berdasarkan publikasi rutin Gold Demand Trends dari World Gold Council (WGC), pergerakan harga emas jangka menengah hingga panjang digerakkan oleh keseimbangan empat sektor permintaan utama dan dua sumber pasokan:
+- Pembelian Bank Sentral (Central Bank Reserves): Bank sentral berbagai negara membeli emas batangan sebagai cadangan devisa untuk diversifikasi dan mengurangi ketergantungan pada satu mata uang (de-dolarisasi). Lonjakan pembelian emas oleh bank sentral menjadi penopang kuat tren kenaikan harga emas jangka panjang.
+- Permintaan Investasi (ETF Emas, Batangan, dan Koin): Arus masuk dana (inflow) ke dalam Gold-backed ETFs (Exchange-Traded Funds) serta pembelian emas fisik oleh institusi dan investor ritel meningkat tajam saat inflasi tinggi atau ketidakpastian ekonomi.
+- Sektor Perhiasan (Jewelry): Menyumbang porsi permintaan fisik tahunan yang besar, terutama didorong oleh permintaan musiman dari Tiongkok dan India.
+- Sektor Industri dan Teknologi: Emas digunakan sebagai konduktor berkualitas tinggi pada komponen semikonduktor, elektronik, dan perangkat medis.
+- Sisi Pasokan (Supply): Berasal dari produksi tambang emas global (mine production) yang pertumbuhannya relatif terbatas setiap tahun, ditambah pasokan daur ulang emas lama (recycled gold) yang biasanya meningkat ketika harga emas mencetak rekor tertinggi.
+
+3. HUBUNGAN XAUUSD DENGAN OBLIGASI PEMERINTAH AS (US TREASURY YIELDS & REAL YIELD)
+Selain indeks Dolar AS (DXY), indikator makroekonomi paling krusial yang wajib dipantau trader XAUUSD adalah imbal hasil obligasi pemerintah Amerika Serikat tenor 10 tahun (US 10-Year Treasury Yield / US10Y) dan imbal hasil riil (Real Yield / TIPS):
+- Rumus Dasar Real Yield: Imbal Hasil Riil (Real Yield) = Imbal Hasil Obligasi Nominal (US10Y) dikurangi Ekspektasi Inflasi.
+- Mengapa Berbanding Terbalik dengan XAUUSD: Emas adalah aset tanpa bunga atau kupon (non-yielding asset). Ketika Real Yield obligasi pemerintah AS naik (misalnya bunga obligasi naik sementara inflasi turun), investor institusi lebih tertarik menyimpan dana di obligasi AS yang dijamin pemerintah dan memberi bunga nyata. Akibatnya, harga XAUUSD cenderung tertekan turun.
+- Sebaliknya, ketika Real Yield turun atau bernilai negatif (misalnya inflasi lebih tinggi daripada bunga obligasi, atau The Fed memangkas suku bunga), daya tarik obligasi merosot dan modal mengalir deras ke emas sehingga XAUUSD cenderung naik kuat (bullish).
+
+4. DINAMIKA EMAS SEBAGAI SAFE HAVEN SAAT KRISIS GEOPOLITIK DAN PERBANKAN
+Dalam kondisi normal, XAUUSD bergerak berlawanan arah dengan Dolar AS (DXY). Namun terdapat anomali pasar yang penting dipahami trader:
+- Saat pecah konflik geopolitik besar, perang, ketegangan perdagangan global, atau krisis gagal bayar perbankan, investor global mencari perlindungan modal (flight to safety) secara bersamaan ke emas fisik maupun uang tunai Dolar AS.
+- Pada fase panik tersebut, XAUUSD dan DXY dapat bergerak naik secara bersamaan. Oleh karena itu, trader tidak boleh hanya mengandalkan korelasi DXY secara buta ketika sedang terjadi krisis geopolitik aktif.
+
+5. KARAKTERISTIK PERGERAKAN XAUUSD DI TIGA SESI PASAR (ASIA, LONDON, NEW YORK)
+- Sesi Asia (sekitar pukul 05.00 - 14.00 WIB, meliputi Sydney, Tokyo, dan Shanghai): Umumnya memiliki rentang pergerakan (range) yang lebih tenang atau konsolidasi, kecuali ada berita geopolitik mendadak atau pergerakan kuat dari bursa emas fisik Shanghai (Shanghai Gold Exchange / SGE). Area tertinggi dan terendah sesi Asia (Asian High & Asian Low) sering dijadikan acuan area likuiditas untuk sesi berikutnya.
+- Sesi London (sekitar pukul 14.00 - 23.00 WIB): Masuknya bank-bank besar Eropa sering memicu sapuan likuiditas (liquidity sweep / Judas swing) terhadap batas atas atau bawah sesi Asia sebelum membentuk arah tren harian.
+- Sesi New York (sekitar pukul 19.00 - 04.00 WIB): Merupakan puncak volatilitas XAUUSD, khususnya pada jam overlap London-New York (19.00 - 23.00 WIB), karena rilis data ekonomi AS ( pukul 19.30 atau 20.30 WIB tergantung Daylight Saving Time) dan pembukaan pasar berjangka COMEX.

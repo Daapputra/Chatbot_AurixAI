@@ -1,0 +1,19 @@
+modal_akun_usd,persentase_risiko_per_trade,risiko_maksimal_usd,jarak_stop_loss_usd,jarak_stop_loss_poin,ukuran_lot_maksimal_xauusd,jarak_tp_rrr_1_2_usd,potensi_profit_rrr_1_2_usd,jarak_tp_rrr_1_3_usd,potensi_profit_rrr_1_3_usd,catatan_edukasi_manajemen_risiko
+100,1%,1.00,1.00,100,0.01,2.00,2.00,3.00,3.00,Pada modal $100 dengan lot minimum 0.01 jarak SL $1 (100 poin) sangat sempit untuk volatilitas XAUUSD sehingga disarankan memakai akun cent atau menambah modal
+100,2%,2.00,2.00,200,0.01,4.00,4.00,6.00,6.00,Modal $100 risiko 2% ($2) hanya mencukupi SL $2 (200 poin) pada 0.01 lot sehingga hanya cocok di sesi volatilitas rendah dengan disiplin ketat
+250,1%,2.50,2.50,250,0.01,5.00,5.00,7.50,7.50,Modal $250 risiko 1% ($2.50) memungkinkan 0.01 lot dengan jarak SL $2.50 (250 poin) pada timeframe M5-M15
+250,2%,5.00,5.00,500,0.01,10.00,10.00,15.00,15.00,Modal $250 risiko 2% ($5) dengan SL $5 (500 poin) ideal menggunakan 0.01 lot tanpa overleveraging
+500,1%,5.00,5.00,500,0.01,10.00,10.00,15.00,15.00,Modal $500 risiko 1% ($5) dan SL $5 (500 poin) adalah skenario konservatif standar bagi pemula dengan 0.01 lot
+500,2%,10.00,5.00,500,0.02,10.00,20.00,15.00,30.00,Modal $500 risiko 2% ($10) dan SL $5 (500 poin) menghasilkan ukuran posisi maksimal 0.02 lot
+500,2%,10.00,10.00,1000,0.01,20.00,20.00,30.00,30.00,Jika jarak SL diperlebar menjadi $10 (1000 poin) pada risiko $10 maka ukuran lot wajib diturunkan menjadi 0.01 lot agar risiko dolar tetap sama
+1000,1%,10.00,5.00,500,0.02,10.00,20.00,15.00,30.00,Skenario acuan populer: modal $1000 risiko 1% ($10) dengan SL $5 (500 poin) memakai 0.02 lot dan target RRR 1:3 sebesar $15 (1500 poin / profit $30)
+1000,1%,10.00,10.00,1000,0.01,20.00,20.00,30.00,30.00,Pada modal $1000 risiko 1% ($10) untuk swing/intraday dengan SL $10 (1000 poin) gunakan 0.01 lot
+1000,2%,20.00,5.00,500,0.04,10.00,40.00,15.00,60.00,Modal $1000 risiko 2% ($20) dengan SL $5 (500 poin) menghasilkan ukuran posisi maksimal 0.04 lot
+1000,2%,20.00,10.00,1000,0.02,20.00,40.00,30.00,60.00,Modal $1000 risiko 2% ($20) dengan SL lebar $10 (1000 poin) memakai 0.02 lot
+2500,1%,25.00,5.00,500,0.05,10.00,50.00,15.00,75.00,Modal $2500 risiko 1% ($25) dengan SL $5 (500 poin) memakai 0.05 lot dan memberi fleksibilitas partial close
+2500,1%,25.00,10.00,1000,0.02,20.00,40.00,30.00,60.00,Hasil hitung 25 dibagi 10 adalah 0.025 lot yang dibulatkan ke bawah menjadi 0.02 lot (risiko aktual $20) demi menjaga batas risiko tidak melebihi 1%
+5000,1%,50.00,5.00,500,0.10,10.00,100.00,15.00,150.00,Modal $5000 risiko 1% ($50) dengan SL $5 (500 poin) setara dengan 1 mini lot (0.10 lot)
+5000,1%,50.00,10.00,1000,0.05,20.00,100.00,30.00,150.00,Modal $5000 risiko 1% ($50) dengan SL $10 (1000 poin) menggunakan 0.05 lot
+10000,1%,100.00,5.00,500,0.20,10.00,200.00,15.00,300.00,Modal $10000 risiko 1% ($100) dengan SL $5 (500 poin) menggunakan 0.20 lot
+10000,1%,100.00,10.00,1000,0.10,20.00,200.00,30.00,300.00,Modal $10000 risiko 1% ($100) dengan SL $10 (1000 poin) menggunakan 0.10 lot
+10000,2%,200.00,10.00,1000,0.20,20.00,400.00,30.00,600.00,Modal $10000 risiko 2% ($200) dengan SL $10 (1000 poin) menggunakan 0.20 lot (batas atas risiko profesional)
