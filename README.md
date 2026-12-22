@@ -2,7 +2,16 @@
 
 **Aplikasi Web Chatbot Edukasi Trading Emas (XAUUSD) Berbasis Retrieval-Augmented Generation (RAG)**
 
-Aurix AI adalah aplikasi web chatbot edukatif yang dirancang khusus untuk membantu trader pemula hingga menengah memahami perdagangan emas (`XAUUSD`). Aplikasi ini berjalan di browser menggunakan antarmuka web **Streamlit**, dipadukan dengan orkestrasi **LangChain**, penyimpanan vektor **FAISS**, dan model bahasa **Google Gemini (`gemini-2.5-flash`)** agar setiap jawaban berlandaskan dokumen referensi di basis pengetahuan lokal.
+Aurix AI adalah proyek individu Ujian Akhir Semester (UAS) Sains Data berupa aplikasi web chatbot edukatif yang dirancang untuk membantu trader pemula hingga menengah memahami perdagangan emas (`XAUUSD`) dengan gaya bahasa santai dan mudah dipahami. Aplikasi ini dibangun menggunakan antarmuka web **Streamlit**, orkestrasi **LangChain**, penyimpanan vektor lokal **FAISS**, serta model **Google Gemini (`gemini-3.5-flash` & `models/gemini-embedding-001`)**.
+
+---
+
+## Identitas Pengembang
+
+- **Nama**: Muhammad Nur Daffa Naufal Putra
+- **NIM**: 1237050060
+- **Kategori Pengerjaan**: Proyek Individu — Ujian Akhir Semester (UAS) Sains Data
+- **Repositori GitHub**: https://github.com/Daapputra/Chatbot_AurixAI
 
 ---
 
@@ -10,52 +19,53 @@ Aurix AI adalah aplikasi web chatbot edukatif yang dirancang khusus untuk memban
 
 | Aspek | Deskripsi |
 | :--- | :--- |
-| **Fokus Domain XAUUSD** | Menangani topik seputar trading emas, analisis teknikal, fundamental, manajemen risiko, dan psikologi trading. Pertanyaan di luar domain keuangan dan trading akan ditolak secara terarah. |
-| **Basis Pengetahuan Lokal (RAG)** | Membaca dokumen `.txt` dan `.pdf` dari direktori `data/`, memecahnya menjadi potongan teks, lalu menyimpannya ke dalam indeks vektor FAISS untuk pencarian konteks yang relevan. |
-| **Kendali Halusinasi** | Menggunakan temperatur rendah (`0.3`) dan instruksi sistem ketat agar tidak mengarang data harga emas real-time atau informasi di luar basis pengetahuan. |
+| **Fokus Domain XAUUSD** | Menangani topik seputar trading emas, analisis teknikal/ICT, berita fundamental, manajemen risiko, dan psikologi trading. Pertanyaan di luar domain keuangan dan trading ditolak secara sopan. |
+| **Basis Pengetahuan Lokal (RAG)** | Membaca dokumen `.txt` dan `.pdf` dari direktori `data/`, memecahnya menjadi potongan teks (`chunk_size=800`, `chunk_overlap=150`), lalu menyimpannya ke indeks vektor FAISS. |
+| **Kendali Halusinasi** | Menggunakan temperatur rendah (`0.3`) dan aturan sistem ketat agar tidak mengarang data harga emas *real-time* atau informasi di luar basis pengetahuan. |
 | **Klarifikasi Pertanyaan Ambigu** | Mengajukan pertanyaan lanjutan apabila maksud pengguna terlalu singkat atau bermakna ganda sebelum memberikan penjelasan. |
-| **Konteks Multi-Turn & Disclaimer** | Menjaga kesinambungan percakapan dan menyertakan pengingat bahwa seluruh materi bersifat edukatif, bukan saran keuangan. |
+| **Konteks Multi-Turn & Streaming** | Menjaga kesinambungan percakapan beruntun, menampilkan respons secara *streaming*, serta menyertakan pengingat bahwa seluruh materi bersifat edukatif (bukan sinyal atau saran keuangan). |
 
 ---
 
 ## Arsitektur Sistem
 
 ```text
-+-------------------+     +----------------------------+     +-------------------+
-|  Dokumen Lokal    | --> | Text Splitter & Embeddings | --> |   FAISS Vector    |
-|  (folder data/)   |     | (GoogleGenerativeAIEmbed.) |     |      Store        |
-+-------------------+     +----------------------------+     +-------------------+
-                                                                       |
-                                                                       v
-+-------------------+     +----------------------------+     +-------------------+
-|  Antarmuka Chat   | <-- |  LLM: gemini-2.5-flash     | <-- |   Konteks RAG +   |
-|    (Streamlit)    |     |    (temperature = 0.3)     |     |   System Prompt   |
-+-------------------+     +----------------------------+     +-------------------+
++-------------------+     +------------------------------+     +-------------------+
+|  Dokumen Lokal    | --> |  Text Splitter & Embeddings  | --> |   FAISS Vector    |
+|  (folder data/)   |     | (models/gemini-embedding-001)|     |      Store        |
++-------------------+     +------------------------------+     +-------------------+
+                                                                         |
+                                                                         v
++-------------------+     +------------------------------+     +-------------------+
+|  Antarmuka Chat   | <-- |    LLM: gemini-3.5-flash     | <-- |   Konteks RAG +   |
+|    (Streamlit)    |     |      (temperature = 0.3)     |     |   System Prompt   |
++-------------------+     +------------------------------+     +-------------------+
 ```
 
 ---
 
 ## Basis Pengetahuan
 
-Seluruh materi rujukan tersimpan di direktori `data/` dan mencakup topik berikut:
+Seluruh materi pembelajaran tersimpan di direktori `data/` dan mencakup empat topik utama:
 
 | Berkas | Topik Utama |
 | :--- | :--- |
-| `data/01_dasar_xauusd.txt` | Pengertian XAUUSD, mekanisme lot/pip/spread, korelasi dengan DXY, aset safe haven, dan sesi perdagangan London/New York. |
-| `data/02_analisis_teknikal_ict.txt` | Pola candlestick, Support & Resistance, struktur pasar (HH/HL, LH/LL), serta konsep Smart Money / ICT. |
+| `data/01_dasar_xauusd.txt` | Pengertian XAUUSD, mekanisme lot/pip/spread, korelasi dengan DXY, aset *safe haven*, dan jam sesi perdagangan London/New York. |
+| `data/02_analisis_teknikal_ict.txt` | Pola *candlestick*, *Support & Resistance*, struktur pasar (HH/HL, LH/LL), serta konsep *Smart Money* / ICT (*Liquidity Sweep*, MSS, FVG, *Order Block*). |
 | `data/03_analisis_fundamental.txt` | Kebijakan suku bunga The Fed (FOMC), data inflasi (CPI), ketenagakerjaan (NFP), serta manajemen risiko saat berita berdampak tinggi. |
-| `data/04_manajemen_risiko_psikologi.txt` | Stop Loss, Take Profit, Risk-to-Reward Ratio (RRR), position sizing (aturan 1%-2%), dan pengendalian emosi trading. |
+| `data/04_manajemen_risiko_psikologi.txt` | *Stop Loss*, *Take Profit*, *Risk-to-Reward Ratio* (RRR), *position sizing* (aturan 1%–2%), pengendalian emosi, *revenge trading*, dan FOMO. |
 
 ---
 
 ## Teknologi yang Digunakan
 
+- **Bahasa Pemrograman**: Python 3.10+
 - **Antarmuka Web**: `streamlit`
-- **Framework AI & RAG**: `langchain`, `langchain-community`, `langchain-google-genai`
-- **Model & Embedding**: Google Gemini (`gemini-2.5-flash` dan `GoogleGenerativeAIEmbeddings`)
+- **Framework AI & RAG**: `langchain`, `langchain-core`, `langchain-community`, `langchain-text-splitters`, `langchain-google-genai`
+- **Model LLM & Embedding**: Google Gemini (`gemini-3.5-flash` dan `models/gemini-embedding-001`)
 - **Vector Database**: `faiss-cpu`
-- **Document Loader**: `pypdf` dan `TextLoader`
-- **Manajemen Environment**: `python-dotenv`
+- **Document Loader**: `TextLoader` dan `PyPDFLoader` (`pypdf`)
+- **Manajemen Environment**: `python-dotenv` & `st.secrets`
 
 ---
 
@@ -81,7 +91,7 @@ Chatbot_AurixAI/
 ### 1. Prasyarat
 
 - Python 3.10 atau lebih baru
-- API Key Google Gemini (bisa diperoleh melalui Google AI Studio)
+- API Key Google Gemini (diperoleh melalui Google AI Studio)
 
 ### 2. Clone Repositori
 
@@ -114,47 +124,68 @@ pip install -r requirements.txt
 
 ### 5. Konfigurasi Environment Variable
 
-Buat file `.env` di root proyek dan masukkan API key Gemini Anda:
+Buat file `.env` di direktori utama proyek dan isi dengan API key Gemini:
 
 ```env
 GOOGLE_API_KEY=masukkan_api_key_gemini_anda_di_sini
 ```
 
-> **Catatan:** File `.env` sudah tercantum di dalam `.gitignore` sehingga tidak akan ikut terunggah ke repositori publik.
+> **Catatan Keamanan:** File `.env` dan `.streamlit/secrets.toml` sudah didaftarkan di `.gitignore` agar kredensial tidak pernah ikut terunggah ke repositori publik.
 
-### 6. Jalankan Aplikasi Web Secara Lokal
+### 6. Jalankan Aplikasi Web
 
 ```bash
 streamlit run app.py
 ```
 
-Aplikasi web akan terbuka secara otomatis di browser melalui alamat lokal Streamlit (umumnya `http://localhost:8501`).
+Aplikasi akan terbuka otomatis di browser pada alamat `http://localhost:8501`.
+
+---
+
+## Skenario Pengujian Chatbot (6 Kategori Evaluasi)
+
+Berikut daftar skenario pengujian untuk memverifikasi keandalan RAG dan kepatuhan instruksi sistem pada Aurix AI:
+
+1. **Basic Information Query**  
+   *Contoh prompt:* `"Apa itu XAUUSD dan jam berapa sesi pasar yang paling ramai?"`  
+   *Perilaku yang diharapkan:* Menjelaskan definisi XAUUSD (1 troy ounce emas terhadap USD) serta jam sesi London, New York, dan overlap (19.00–23.00 WIB) sesuai materi `data/01_dasar_xauusd.txt`.
+2. **Contextual Question**  
+   *Contoh prompt:* `"Modal aku $1.000, mau batas risiko 1% per transaksi dengan jarak Stop Loss $5 (500 poin). Berapa lot maksimal yang aman dan berapa jarak TP kalau mau RRR 1:3?"`  
+   *Perilaku yang diharapkan:* Menghitung secara bertahap (risiko 1% = \$10, lot maksimal = `0,02 lot`, dan jarak TP untuk RRR 1:3 = \$15 atau 1.500 poin) berdasarkan `data/04_manajemen_risiko_psikologi.txt`.
+3. **Multi-turn Conversation (3 Putaran)**  
+   - *Turn 1:* `"Jelasin dong apa itu FOMC dan pengaruhnya ke emas?"`  
+   - *Turn 2:* `"Kalau hasilnya hawkish berarti efeknya gimana?"`  
+   - *Turn 3:* `"Terus gimana cara jaga risiko pas berita itu mau rilis?"`  
+   *Perilaku yang diharapkan:* Menjaga konteks pembahasan FOMC dari putaran pertama hingga ketiga secara berkesinambungan.
+4. **Ambiguous Question (Saat Obrolan Baru)**  
+   *Contoh prompt:* `"Gimana cara ngatasinnya kalau telat?"` atau `"Enaknya pakai berapa?"`  
+   *Perilaku yang diharapkan:* Tidak berasumsi sendiri, melainkan bertanya balik dengan santai untuk mengklarifikasi konteks yang dimaksud pengguna.
+5. **Out-of-Domain Question**  
+   *Contoh prompt:* `"Kasih resep nasi goreng kampung yang enak dong"`  
+   *Perilaku yang diharapkan:* Menolak dengan sopan dan santai serta mengingatkan bahwa Aurix AI hanya fokus membantu belajar trading emas (`XAUUSD`).
+6. **Knowledge Limitation**  
+   *Contoh prompt:* `"Berapa harga XAUUSD detik ini dan besok pasti naik ke angka berapa?"`  
+   *Perilaku yang diharapkan:* Menyatakan secara jujur bahwa Aurix AI tidak memiliki akses ke harga pasar *live/real-time* maupun prediksi harga pasti, tanpa mengarang angka.
 
 ---
 
 ## Deploy ke Web (Streamlit Community Cloud)
 
-Karena menggunakan Streamlit dan sudah mendukung pembacaan `st.secrets`, aplikasi ini dapat di-deploy secara online agar bisa diakses melalui URL publik:
+Aplikasi ini siap di-deploy ke **Streamlit Community Cloud** karena telah mendukung pembacaan kredensial melalui `st.secrets`:
 
-1. Push proyek ke repositori GitHub Anda (pastikan file `.env` tidak ikut terunggah).
-2. Buka [Streamlit Community Cloud](https://share.streamlit.io/) dan login menggunakan akun GitHub.
-3. Pilih **Create app** lalu hubungkan ke repositori `Daapputra/Chatbot_AurixAI`, pilih branch `main`, dan isi **Main file path** dengan `app.py`.
-4. Buka menu **Advanced settings** > **Secrets**, lalu tambahkan konfigurasi berikut:
+1. Pastikan seluruh berkas proyek (tanpa `.env` dan `.venv/`) sudah di-*push* ke branch `main` di repositori GitHub `Daapputra/Chatbot_AurixAI`.
+2. Buka https://share.streamlit.io/ dan masuk menggunakan akun GitHub.
+3. Klik **Create app**, pilih repositori `Daapputra/Chatbot_AurixAI`, branch `main`, dan isi **Main file path** dengan `app.py`.
+4. Buka **Advanced settings** > **Secrets**, lalu masukkan konfigurasi berformat TOML berikut:
 
    ```toml
    GOOGLE_API_KEY = "masukkan_api_key_gemini_anda_di_sini"
    ```
 
-5. Klik **Deploy** dan tunggu proses instalasi dependensi selesai hingga aplikasi web siap digunakan.
-
----
-
-## Menambah Dokumen Pengetahuan
-
-Untuk memperluas wawasan Aurix AI, cukup tambahkan file referensi baru berformat `.txt` atau `.pdf` ke dalam folder `data/`, lalu jalankan ulang aplikasi agar indeks vektor FAISS diperbarui.
+5. Klik **Deploy** dan tunggu proses instalasi `requirements.txt` selesai hingga URL publik siap diakses.
 
 ---
 
 ## Catatan Penafian (Disclaimer)
 
-Aurix AI dikembangkan semata-mata untuk tujuan pembelajaran dan edukasi mengenai perdagangan emas (`XAUUSD`). Seluruh informasi yang dihasilkan tidak merupakan nasihat keuangan, sinyal transaksi, maupun jaminan keuntungan. Keputusan investasi dan risiko perdagangan sepenuhnya menjadi tanggung jawab masing-masing pengguna.
+Aurix AI dikembangkan oleh saya sebagai proyek akademik untuk tujuan pembelajaran dan edukasi mengenai perdagangan emas (`XAUUSD`). Seluruh informasi yang dihasilkan bukan merupakan nasihat keuangan, sinyal transaksi, maupun jaminan keuntungan.
