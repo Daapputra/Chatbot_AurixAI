@@ -728,8 +728,18 @@ st.markdown(
     [data-testid="stChatInput"] textarea::placeholder {
         color: #7A738C !important;
     }
-    [data-testid="stChatInput"] button {
-        color: #5B2D9E !important;
+    [data-testid="stChatInput"] button:disabled {
+        background-color: #F1ECFA !important;
+        color: #9E94B8 !important;
+    }
+    [data-testid="stChatInput"] button:not(:disabled) {
+        background-color: #5B2D9E !important;
+        color: #FFFFFF !important;
+    }
+    [data-testid="stChatInput"] button:not(:disabled) svg,
+    [data-testid="stChatInput"] button:not(:disabled) * {
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
     }
 
     /* Responsif di Layar HP */
