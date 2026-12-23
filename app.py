@@ -728,18 +728,28 @@ st.markdown(
     [data-testid="stChatInput"] textarea::placeholder {
         color: #7A738C !important;
     }
+    [data-testid="stChatInput"] button {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        border-radius: 50% !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        transition: background-color 0.16s ease !important;
+    }
     [data-testid="stChatInput"] button:disabled {
-        background-color: #F1ECFA !important;
-        color: #9E94B8 !important;
+        background-color: #EFEBF8 !important;
+        color: #A69CC0 !important;
     }
     [data-testid="stChatInput"] button:not(:disabled) {
         background-color: #5B2D9E !important;
         color: #FFFFFF !important;
     }
-    [data-testid="stChatInput"] button:not(:disabled) svg,
-    [data-testid="stChatInput"] button:not(:disabled) * {
-        color: #FFFFFF !important;
-        fill: #FFFFFF !important;
+    [data-testid="stChatInput"] button:not(:disabled):hover {
+        background-color: #4A2382 !important;
     }
 
     /* Responsif di Layar HP */
