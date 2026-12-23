@@ -119,6 +119,10 @@ st.markdown(
         border-right: 1px solid #E8E3F2 !important;
     }
 
+    [data-testid="stSidebarUserContent"] {
+        padding-top: 1.25rem !important;
+    }
+
     [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
     [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] div,
     [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] span {
@@ -626,16 +630,28 @@ st.markdown(
         text-align: center;
     }
 
-    /* Expander Cakupan Pembahasan di Sidebar */
-    [data-testid="stSidebar"] [data-testid="stExpander"] {
-        background-color: #FFFFFF !important;
-        border: 1px solid #E8E3F2 !important;
-        border-radius: 14px !important;
-        margin-top: 14px !important;
-        box-shadow: 0 1px 3px rgba(31, 27, 46, 0.04) !important;
+    /* Expander Cakupan Pembahasan di Sidebar (Tanpa Border Luar) */
+    [data-testid="stSidebar"] [data-testid="stExpander"],
+    [data-testid="stSidebar"] [data-testid="stExpander"] details {
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin-top: 0 !important;
+        margin-bottom: 6px !important;
     }
-    [data-testid="stSidebar"] [data-testid="stExpander"] summary span {
-        font-size: 0.82rem !important;
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary {
+        background-color: transparent !important;
+        border: none !important;
+        padding: 6px 2px !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stExpanderDetails"] {
+        background-color: transparent !important;
+        border: none !important;
+        padding: 6px 0 4px 0 !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary span,
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary p {
+        font-size: 0.84rem !important;
         font-weight: 600 !important;
         color: #5B2D9E !important;
     }
@@ -659,6 +675,7 @@ st.markdown(
         width: 100% !important;
         padding-left: 1.5rem !important;
         padding-right: 1.5rem !important;
+        padding-bottom: 0.6rem !important;
         margin-left: auto !important;
         margin-right: auto !important;
         box-sizing: border-box !important;
@@ -668,6 +685,15 @@ st.markdown(
         border: none !important;
         padding: 0 !important;
         box-shadow: none !important;
+    }
+    [data-testid="stChatInput"]::after {
+        content: "Disclaimer Edukasi: Pembahasan Aurix AI dirancang murni untuk pembelajaran, bukan sinyal transaksi atau nasihat keuangan.";
+        display: block;
+        text-align: center;
+        font-size: 0.74rem;
+        color: #6B6580;
+        margin-top: 8px;
+        line-height: 1.35;
     }
     [data-testid="stChatInput"] > div {
         background-color: transparent !important;
@@ -981,7 +1007,7 @@ hero_logo_html = (
     else "🪙"
 )
 
-# Sidebar Profesional dengan Cakupan & Disclaimer di Atas +Obrolan Baru
+# Sidebar Profesional Gaya Gemini / ChatGPT (Dropdown Cakupan -> +Obrolan Baru -> Riwayat)
 with st.sidebar:
     st.markdown(
         f"""
@@ -992,32 +1018,34 @@ with st.sidebar:
                 <div class="sidebar-sub">XAUUSD Learning Companion</div>
             </div>
         </div>
-        <div class="topic-section-title" style="margin-top: 4px;">Cakupan Pembahasan</div>
-        <div class="topic-list">
-            <div class="topic-item">
-                <strong><span class="ms-icon">public</span><span>Pasar Emas Global</span></strong>
-                Mekanisme XAUUSD, sesi pasar, standar LBMA & COMEX.
-            </div>
-            <div class="topic-item">
-                <strong><span class="ms-icon">candlestick_chart</span><span>Teknikal & Smart Money</span></strong>
-                Struktur pasar, indikator (EMA, RSI, Fibo, ATR) & konsep ICT.
-            </div>
-            <div class="topic-item">
-                <strong><span class="ms-icon">account_balance</span><span>Makroekonomi AS</span></strong>
-                Kebijakan FOMC, data CPI, PCE, NFP, DXY & US10Y Yield.
-            </div>
-            <div class="topic-item">
-                <strong><span class="ms-icon">shield</span><span>Risiko & Psikologi</span></strong>
-                Position sizing, RRR, jurnal evaluasi & kontrol emosi.
-            </div>
-        </div>
-        <div class="sidebar-disclaimer">
-            <strong>Disclaimer Edukasi</strong><br>
-            Seluruh pembahasan dirancang murni untuk pembelajaran, bukan sinyal transaksi atau nasihat keuangan.
-        </div>
         """,
         unsafe_allow_html=True,
     )
+
+    with st.expander("Cakupan Pembahasan", expanded=False):
+        st.markdown(
+            """
+            <div class="topic-list">
+                <div class="topic-item">
+                    <strong><span class="ms-icon">public</span><span>Pasar Emas Global</span></strong>
+                    Mekanisme XAUUSD, sesi pasar, standar LBMA & COMEX.
+                </div>
+                <div class="topic-item">
+                    <strong><span class="ms-icon">candlestick_chart</span><span>Teknikal & Smart Money</span></strong>
+                    Struktur pasar, indikator (EMA, RSI, Fibo, ATR) & konsep ICT.
+                </div>
+                <div class="topic-item">
+                    <strong><span class="ms-icon">account_balance</span><span>Makroekonomi AS</span></strong>
+                    Kebijakan FOMC, data CPI, PCE, NFP, DXY & US10Y Yield.
+                </div>
+                <div class="topic-item">
+                    <strong><span class="ms-icon">shield</span><span>Risiko & Psikologi</span></strong>
+                    Position sizing, RRR, jurnal evaluasi & kontrol emosi.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     if st.button("＋ Obrolan Baru", key="new_chat_btn", use_container_width=True):
         # Cek apakah sudah ada sesi kosong agar tidak menumpuk sesi "Obrolan Baru" kosong
@@ -1049,33 +1077,39 @@ with st.sidebar:
             unsafe_allow_html=True,
         )
     else:
-        for sid, sess in visible_sessions:
-            is_active = sid == st.session_state.current_session_id
-            col_chat, col_del = st.columns([0.82, 0.18])
-            with col_chat:
-                btn_key = f"hist_active_{sid}" if is_active else f"hist_item_{sid}"
-                tooltip = sess["first_prompt"] or sess["title"]
-                if st.button(
-                    f"💬 {sess['title']}",
-                    key=btn_key,
-                    help=tooltip,
-                    use_container_width=True,
-                ):
-                    if not is_active:
-                        st.session_state.current_session_id = sid
+        history_box = (
+            st.container(height=340, border=False)
+            if len(visible_sessions) > 6
+            else st.container()
+        )
+        with history_box:
+            for sid, sess in visible_sessions:
+                is_active = sid == st.session_state.current_session_id
+                col_chat, col_del = st.columns([0.82, 0.18])
+                with col_chat:
+                    btn_key = f"hist_active_{sid}" if is_active else f"hist_item_{sid}"
+                    tooltip = sess["first_prompt"] or sess["title"]
+                    if st.button(
+                        f"💬 {sess['title']}",
+                        key=btn_key,
+                        help=tooltip,
+                        use_container_width=True,
+                    ):
+                        if not is_active:
+                            st.session_state.current_session_id = sid
+                            st.session_state.pop("pending_prompt", None)
+                            st.rerun()
+                with col_del:
+                    if st.button("✕", key=f"hist_del_{sid}", help="Hapus obrolan ini", use_container_width=True):
+                        st.session_state.chat_sessions.pop(sid, None)
+                        if not st.session_state.chat_sessions:
+                            st.session_state.current_session_id = _create_chat_session()
+                        elif st.session_state.current_session_id == sid:
+                            st.session_state.current_session_id = next(
+                                reversed(st.session_state.chat_sessions)
+                            )
                         st.session_state.pop("pending_prompt", None)
                         st.rerun()
-            with col_del:
-                if st.button("✕", key=f"hist_del_{sid}", help="Hapus obrolan ini", use_container_width=True):
-                    st.session_state.chat_sessions.pop(sid, None)
-                    if not st.session_state.chat_sessions:
-                        st.session_state.current_session_id = _create_chat_session()
-                    elif st.session_state.current_session_id == sid:
-                        st.session_state.current_session_id = next(
-                            reversed(st.session_state.chat_sessions)
-                        )
-                    st.session_state.pop("pending_prompt", None)
-                    st.rerun()
 
 # Hero Header Utama di Area Chat
 st.markdown(
